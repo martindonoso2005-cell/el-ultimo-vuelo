@@ -11,6 +11,17 @@
 
 ---
 
+## Objetivos
+- Crear una experiencia **WebXR inmersiva de 60 s** para el concurso Chile Re-Descubre sobre un hito científico chileno.
+- Explicar de forma emocional y rigurosa que **las aves son dinosaurios** que sobrevivieron a la extinción.
+- Hacer partícipe al espectador: **elige** al superviviente cuyo linaje sigue.
+- Funcionar en computador, celular y visor VR, con audio espacial y sin archivos pesados.
+
+## Público y contexto de uso
+Público general y escolar del Congreso Futuro y del concurso Chile Re-Descubre, que ve la experiencia en su celular o en un visor VR en un stand. Dura un minuto, así que funciona en una fila de espera o en una visita breve. Se recomienda usar audífonos.
+
+---
+
 ## Tema elegido
 **Aves, los últimos dinosaurios** (hito del libro *Hecho en Chile. 50 ideas, descubrimientos e innovaciones*).
 
@@ -51,6 +62,20 @@ Los datos científicos usados (impacto de Chicxulub hace unos 66 millones de añ
 WebXR necesita un servidor (no basta con doble clic en el HTML):
 - **Windows:** doble clic en `iniciar.bat` (usa Python) y se abre `http://localhost:8765`.
 - **Manual:** `python -m http.server 8765` dentro de esta carpeta.
+
+## Proceso e iteraciones
+1. **Guion técnico** segundo a segundo, con las notas científicas que lo respaldan ([GUION.md](GUION.md)).
+2. **Escena y modelos Low Poly** hechos por código, para que la experiencia pese menos de 150 KB y cargue rápido en el celular.
+3. **Voz en off descartada:** la primera versión tenía narración, pero se quitó para dejar el relato como texto en pantalla, que también se lee en VR y no depende del idioma ni del volumen.
+4. **Dinosaurios más realistas** y un rayo de luz sobre los supervivientes, para que el espectador sepa dónde mirar al momento de elegir.
+5. **Herramientas de producción:** `?t=` para saltar a un segundo y `?captura=1` para generar imágenes sin textos, usadas para la portada y la cápsula.
+
+| | | |
+|---|---|---|
+| ![Cretácico](docs/escena-cretacico.jpg) | ![Impacto](docs/escena-impacto.jpg) | ![Presente en Chile](docs/escena-presente.jpg) |
+| 0:06, un mundo lleno de vida | 0:17, el impacto | 0:52, el presente en Chile |
+
+---
 
 ## Tecnologías empleadas
 - **A-Frame 1.6** (arquitectura Entity-Component sobre Three.js) y **WebXR** para la escena 3D y el modo VR.
